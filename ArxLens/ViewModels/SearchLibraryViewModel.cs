@@ -7,7 +7,7 @@ public sealed partial class MainViewModel
     private readonly LibraryStore? store;
     private SearchLibrary library = SearchLibrary.Empty;
     public SearchEntry[] Favorites => library.Favorites;
-    public int Tab { get; set { if (Set(ref field, value)) Notify(nameof(ShortcutHint)); } }
+    public int Tab { get; set { if (SetProperty(ref field, value)) NotifyPropertyChanged(nameof(ShortcutHint)); } }
     public string ShortcutHint => Tab switch
     {
         1 => "Ctrl+D  切换收藏    Ctrl+K  搜索",
@@ -25,8 +25,8 @@ public sealed partial class MainViewModel
             if (libraryError != null) { Status = libraryError; return; }
             store?.Save(updated);
             library = updated;
-            Notify(nameof(Favorites));
-            Notify(nameof(StarText));
+            NotifyPropertyChanged(nameof(Favorites));
+            NotifyPropertyChanged(nameof(StarText));
         }
         catch (Exception ex) { Status = "无法保存收藏：" + ex.Message; }
     }

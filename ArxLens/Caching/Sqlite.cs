@@ -26,8 +26,16 @@ internal sealed partial class Sqlite : IDisposable
 
     private void Check(int rc)
     {
-        if (rc != 0) throw new Failure(rc, db == 0 ? "SQLite 打开失败" :
-            Marshal.PtrToStringUni(sqlite3_errmsg16(db)) ?? $"SQLite {rc}");
+        if (rc != 0)
+        {
+            string errorMessage = "SQLite 打开失败";
+            if (db != 0)
+            {
+                errorMessage = Marshal.PtrToStringUni(sqlite3_errmsg16(db)) ?? $"SQLite {rc}";
+            }
+
+            throw new Failure(rc, errorMessage);
+        }
     }
 
     public void Execute(string sql, params object[] args) => Query(sql, null, args);
@@ -93,7 +101,7 @@ internal sealed partial class Sqlite : IDisposable
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     [LibraryImport(Lib)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
-    private static partial int sqlite3_bind_blob(nint stmt,int index,byte[] data,int size,nint destructor);
+    private static partial int sqlite3_bind_blob(nint stmt,int index,[In] byte[] data,int size,nint destructor);
 
 
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]

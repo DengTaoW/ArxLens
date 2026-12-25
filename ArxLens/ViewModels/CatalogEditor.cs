@@ -11,15 +11,15 @@ public sealed class CatalogEditor : ObservableObject
         get;
         set
         {
-            if (!Set(ref field, value)) return;
+            if (!SetProperty(ref field, value)) return;
             Name = value?.Name ?? "";
-            Notify(nameof(Editable));
-            Notify(nameof(Availability));
+            NotifyPropertyChanged(nameof(Editable));
+            NotifyPropertyChanged(nameof(Availability));
         }
     }
     public bool Editable => Selected is { IsEnvironment: false };
     public string Availability => SdkProfile.Available(Selected?.Root ?? "") ? "目录可用" : "目录不可用或缺少 inc";
-    public string Name { get; set => Set(ref field, value); } = "";
+    public string Name { get; set => SetProperty(ref field, value); } = "";
 
     public CatalogEditor(SdkCatalog source)
     {

@@ -60,7 +60,10 @@ public class SdkIndex
         try
         {
             Directory.CreateDirectory(cacheFolder);
-            try { return Run(rebuild); }
+            try 
+            { 
+                return Run(rebuild); 
+            }
             catch (Sqlite.Failure ex) when (ex.Corrupt)
             {
                 File.Move(path, path + "." + Guid.NewGuid().ToString("N") + ".corrupt");

@@ -3,38 +3,41 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="管理 SDK — ArxLens" Width="690" Height="505" MinWidth="540" MinHeight="460"
  Icon="/ArxLens;component/Assets/ArxLens.png" UseLayoutRounding="True" ThemeMode="System" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" FontSize="14">
- <Grid Margin="24,20">
-  <Grid.RowDefinitions>
-   <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
-   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
-  </Grid.RowDefinitions>
-  <DockPanel Margin="0,0,0,14">
-   <Button DockPanel.Dock="Right" Content="＋ 添加 SDK" Click="Add"/>
-   <TextBlock FontWeight="SemiBold" FontSize="22" Text="ObjectARX SDK"/>
-  </DockPanel>
-  <ListBox x:Name="Entries" Grid.Row="1" ItemsSource="{Binding Profiles}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+    <Grid Margin="24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,14">
+            <Button DockPanel.Dock="Right" Content="＋ 添加 SDK" Click="Add"/>
+            <TextBlock FontWeight="SemiBold" FontSize="22" Text="ObjectARX SDK"/>
+        </DockPanel>
+        <ListBox x:Name="Entries" Grid.Row="1" ItemsSource="{Binding Profiles}" SelectedItem="{Binding Selected, Mode=TwoWay}"
            ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
-   <ListBox.ItemTemplate>
-    <DataTemplate>
-     <StackPanel Margin="5,7" ToolTip="{Binding Location}">
-      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-      <TextBlock Text="{Binding Location}" Opacity=".8" FontSize="13" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
-     </StackPanel>
-    </DataTemplate>
-   </ListBox.ItemTemplate>
-  </ListBox>
-  <DockPanel Grid.Row="2" Margin="0,14,0,8" IsEnabled="{Binding Editable}">
-   <Button DockPanel.Dock="Right" Content="移除" Click="Remove" Margin="8,0,0,0"/>
-   <Button DockPanel.Dock="Right" Content="重命名" Click="Rename" Margin="8,0,0,0"/>
-   <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="80" AutomationProperties.Name="SDK 显示名称"/>
-  </DockPanel>
-  <TextBlock Grid.Row="3" TextWrapping="Wrap" Opacity=".8" Margin="0,4,0,16"
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="5,7" ToolTip="{Binding Location}">
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Location}" Opacity=".8" FontSize="13" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <DockPanel Grid.Row="2" Margin="0,14,0,8" IsEnabled="{Binding Editable}">
+            <Button DockPanel.Dock="Right" Content="移除" Click="Remove" Margin="8,0,0,0"/>
+            <Button DockPanel.Dock="Right" Content="重命名" Click="Rename" Margin="8,0,0,0"/>
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="80" AutomationProperties.Name="SDK 显示名称"/>
+        </DockPanel>
+        <TextBlock Grid.Row="3" TextWrapping="Wrap" Opacity=".8" Margin="0,4,0,16"
              Text="环境变量项跟随 %ObjectARX%。移除只取消登记，保留 SDK 和索引。"/>
-  <DockPanel Grid.Row="4">
-   <Button DockPanel.Dock="Right" IsDefault="True" Content="保存并使用所选项" Click="Apply" Margin="10,0,0,0"/>
-   <Button DockPanel.Dock="Right" IsCancel="True" Content="取消"/>
-   <TextBlock Text="{Binding Availability}" VerticalAlignment="Center"/>
-  </DockPanel>
- </Grid>
+        <DockPanel Grid.Row="4">
+            <Button DockPanel.Dock="Right" IsDefault="True" Content="保存并使用所选项" Click="Apply" Margin="10,0,0,0"/>
+            <Button DockPanel.Dock="Right" IsCancel="True" Content="取消"/>
+            <TextBlock Text="{Binding Availability}" VerticalAlignment="Center"/>
+        </DockPanel>
+    </Grid>
 </Window>
 

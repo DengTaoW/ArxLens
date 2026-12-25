@@ -8,15 +8,19 @@ public abstract class ObservableObject : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    protected bool Set<T>(ref T storage, T value, [CallerMemberName] string? name = null)
+    protected bool SetProperty<T>(ref T storage, T value, [CallerMemberName] string? name = null)
     {
-        if (EqualityComparer<T>.Default.Equals(storage, value)) return false;
+        if (EqualityComparer<T>.Default.Equals(storage, value))
+        {
+            return false; 
+        }
+
         storage = value;
-        Notify(name);
+        NotifyPropertyChanged(name);
         return true;
     }
 
-    protected void Notify([CallerMemberName] string? name = null) =>
+    protected void NotifyPropertyChanged([CallerMemberName] string? name = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
 
