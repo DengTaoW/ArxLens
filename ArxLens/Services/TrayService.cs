@@ -53,7 +53,7 @@ internal sealed class TrayService : IDisposable
         window.Hide();
     }
 
-    private void Restore()
+    internal void Restore()
     {
         if (disposed) return;
         if (!window.IsVisible) window.Show();
